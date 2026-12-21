@@ -1,0 +1,22 @@
+---
+type: SecurityPractice
+title: "Check object access against the caller"
+description: "Scope lookups to authorized records."
+tags: [authorization, api]
+sources:
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Authorization_Cheat_Sheet.md"
+    title: "OWASP — Authorization Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+---
+
+# Check object access against the caller
+
+## When it applies
+
+Knowing a record identifier does not establish ownership.
+
+## What to check
+
+Scope lookups to authorized records. Substitute another user’s identifier and verify
+reads and writes are denied.
