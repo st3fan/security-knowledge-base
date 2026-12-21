@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Limit tools to the delegated task"
 description: "Inspect the tool allowlist and scopes per task."
-tags: [ai, agents, authorization, mcp]
+tags: [ai, agents, authorization, mcp, rag]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/AI_Agent_Security_Cheat_Sheet.md"
     title: "OWASP — AI Agent Security Cheat Sheet"
@@ -14,6 +14,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/MCP_Security_Cheat_Sheet.md"
     title: "OWASP — MCP (Model Context Protocol) Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/RAG_Security_Cheat_Sheet.md"
+    title: "OWASP — Retrieval-Augmented Generation (RAG) Security Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---
