@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Encode untrusted HTML text"
 description: "Check text insertion uses HTML escaping by default and verify special characters render literally."
-tags: [web, xss, output-encoding]
+tags: [web, xss, output-encoding, laravel]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"
     title: "OWASP — Cross Site Scripting Prevention Cheat Sheet"
@@ -14,6 +14,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/DotNet_Security_Cheat_Sheet.md"
     title: "OWASP — DotNet Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Laravel_Cheat_Sheet.md"
+    title: "OWASP — Laravel Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---
