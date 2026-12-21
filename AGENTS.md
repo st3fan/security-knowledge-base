@@ -7,14 +7,15 @@ relevant guidance by tag and check it against the code under review.
 ## Require a source before indexing
 
 **Every practice must list at least one source in its YAML frontmatter.**
-Check the source before creating or updating any practice.
+Check each supplied document for a source before indexing its content.
 
 - A URL supplied by the user is enough. Record it in `sources[].resource`.
 - For a supplied PDF, the title and author together are enough. Read them
   from the document or its metadata and record them as a single citation
   in `sources[].resource`, such as `"Document Title — Author Name"`.
   An organization can be the author.
-- If the user provides no source, refuse to index the material. This also
+- If the user provides no source, refuse to index the unsourced material.
+  A citation for another document does not cover it. This rule also
   applies when a PDF lacks a title or author and no URL is supplied.
   Never guess a citation or substitute a source you found elsewhere.
 
@@ -30,14 +31,45 @@ When refusing, explain what is missing and how to proceed. For example,
 2. Write one Markdown file per practice at `practices/<short-kebab-case-name>.md`.
    If a reviewer could check two recommendations independently, split them.
    If the same practice already exists, update it and retain its sources.
-3. Give each file its own source citation, even when several practices come
-   from the same document. Include only guidance supported by the cited material.
+3. Record every source that contributes to the practice in that file's
+   `sources` list. Include only guidance supported by the cited material.
 4. Explain when the practice applies, what risk it addresses, and what
    evidence a reviewer should look for in the code or tests.
 
+## Combine sources for the same practice
+
+One practice can draw on multiple documents. Merge their guidance into one
+article, preserving any differences in when the advice applies. If a new
+source supports an existing practice, add its citation even when the wording
+needs no change.
+
+- Use a separate YAML list entry with its own `resource` for each citation.
+  Keep existing citations, preserve useful section anchors and avoid duplicates.
+- Cite each source in every article it informs. Do not attach unrelated
+  sources just because they were supplied in the same batch.
+- Keep attribution in `sources`. Use only the information needed to identify
+  the source. Never store credentials or access tokens in citation URLs.
+
+## Write generic practices and examples
+
+Describe the security behavior a reviewer can verify without identifying the
+actual systems in the source material. Apply this to filenames, titles,
+descriptions, tags, prose, code snippets and examples.
+
+- Use functional terms such as “the API”, “the identity provider” or “the
+  build runner”. Omit source system names, organizations, customer names,
+  repository names, internal paths and other identifying details.
+- Use entirely synthetic example data. Example hostnames such as
+  `api.example.org` are fine. Never copy real hostnames, account IDs, request
+  payloads, log entries, credentials or other operational data.
+- Preserve the conditions, exceptions and concrete review steps. For example,
+  “Check that the API rejects a request for another account’s invoice” gives
+  the reviewer a specific test without naming the original service.
+
 ## Document template
 
-Replace all example values with details from the supplied material.
+Use generic wording for the practice. Replace the sample citations with the
+actual contributing sources. The example shows a URL and a PDF citation.
 
 ```markdown
 ---
@@ -47,6 +79,7 @@ description: "Verify that the caller may access the object selected by a request
 tags: [api, authorization]
 sources:
   - resource: "https://example.org/guide/object-access"
+  - resource: "Example Access Control Handbook — Example Authors"
 ---
 
 # Check access to each requested object
@@ -60,16 +93,26 @@ Describe the practice and how to verify it in code or tests.
 
 ## Standard tags
 
-Choose at least one tag from this list. Use the exact spelling and include
-only tags that help a reviewer find the practice.
+Code review agents search by tag to find practices relevant to the code
+under review. Give each article at least one tag. Choose tags for the
+technology, the area of expertise, or both.
 
-- **Technologies** — `java`
+For example, use `[java, deserialization]` for a Java deserialization check
+and `[cicd, secrets]` for a check that applies across CI/CD platforms.
+Use technology names when they affect how the practice applies. Keep names
+of specific deployments, repositories and organizations out of tags.
+
+Feel free to introduce new tags when they help reviewers find an article.
+Add them to the list below in lowercase kebab-case. Reuse the exact spelling
+of existing tags and avoid synonyms.
+
+- **Technologies** — `java`, `github-actions`
 - **Identity and access** — `authentication`, `authorization`, `sessions`
 - **Inputs and outputs** — `input-validation`, `output-encoding`, `injection`, `deserialization`, `file-handling`
 - **Data protection** — `cryptography`, `secrets`, `privacy`, `data-storage`
 - **Interfaces** — `api`, `web`, `mobile`, `networking`, `transport-security`
 - **Runtime behavior** — `memory-safety`, `concurrency`, `error-handling`, `logging`, `resource-limits`, `business-logic`
-- **Build and deployment** — `cicd`, `dependencies`, `supply-chain`, `configuration`, `infrastructure`, `github-actions`
+- **Build and deployment** — `cicd`, `dependencies`, `supply-chain`, `configuration`, `infrastructure`
 - **Languages and runtimes** — `c`, `cpp`, `dotnet`, `javascript`, `typescript`, `nodejs`, `php`, `python`, `ruby`
 - **Frameworks and tooling** — `django`, `fastapi`, `laravel`, `nextjs`, `react`, `rails`, `symfony`, `npm`, `docker`, `kubernetes`
 - **AI and automation** — `ai`, `agents`, `llm`, `mcp`, `rag`, `machine-learning`, `bot-management`
@@ -78,9 +121,11 @@ only tags that help a reviewer find the practice.
 - **Architecture and review** — `threat-modeling`, `security-testing`, `code-review`, `microservices`, `cloud`, `serverless`, `zero-trust`, `incident-response`, `vulnerability-management`
 - **Domains** — `payments`, `advertising`, `automotive`, `embedded`, `email`
 
-If a distinct review area is missing, add a lowercase kebab-case tag here
-before using it. Reuse existing tags for synonyms.
+## Before finishing
 
-Before finishing, verify that each changed file covers one practice, its
-frontmatter parses as YAML, and both `tags` and `sources` are nonempty lists
-with valid entries.
+- Verify that each changed article covers one practice and its frontmatter
+  parses as YAML with nonempty `tags` and `sources` lists.
+- Check that the tag list includes any new tags and that every contributing
+  source is cited without duplicate entries.
+- Check that source identities appear only in citations and that no real
+  operational data appears anywhere in the file.
