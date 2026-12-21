@@ -1,0 +1,22 @@
+---
+type: SecurityPractice
+title: "Limit tools to the delegated task"
+description: "Inspect the tool allowlist and scopes per task."
+tags: [ai, agents, authorization]
+sources:
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/AI_Agent_Security_Cheat_Sheet.md"
+    title: "OWASP — AI Agent Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+---
+
+# Limit tools to the delegated task
+
+## When it applies
+
+An agent may inherit broader permissions than its caller.
+
+## What to check
+
+Inspect the tool allowlist and scopes per task. Verify unauthorized calls fail in
+the execution layer even if the model requests them.

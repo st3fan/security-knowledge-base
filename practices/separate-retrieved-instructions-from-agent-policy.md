@@ -1,0 +1,22 @@
+---
+type: SecurityPractice
+title: "Separate retrieved instructions from agent policy"
+description: "Treat retrieved text as data."
+tags: [ai, agents, llm, injection]
+sources:
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/AI_Agent_Security_Cheat_Sheet.md"
+    title: "OWASP — AI Agent Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+---
+
+# Separate retrieved instructions from agent policy
+
+## When it applies
+
+External documents can contain commands the user never issued.
+
+## What to check
+
+Treat retrieved text as data. Test that it cannot change tool permissions or
+override instructions.
