@@ -63,12 +63,20 @@ Describe the practice and how to verify it in code or tests.
 Choose at least one tag from this list. Use the exact spelling and include
 only tags that help a reviewer find the practice.
 
+- **Technologies** — `java`
 - **Identity and access** — `authentication`, `authorization`, `sessions`
 - **Inputs and outputs** — `input-validation`, `output-encoding`, `injection`, `deserialization`, `file-handling`
 - **Data protection** — `cryptography`, `secrets`, `privacy`, `data-storage`
 - **Interfaces** — `api`, `web`, `mobile`, `networking`, `transport-security`
 - **Runtime behavior** — `memory-safety`, `concurrency`, `error-handling`, `logging`, `resource-limits`, `business-logic`
-- **Build and deployment** — `dependencies`, `supply-chain`, `configuration`, `infrastructure`, `github-actions`
+- **Build and deployment** — `cicd`, `dependencies`, `supply-chain`, `configuration`, `infrastructure`, `github-actions`
+- **Languages and runtimes** — `c`, `cpp`, `dotnet`, `javascript`, `typescript`, `nodejs`, `php`, `python`, `ruby`
+- **Frameworks and tooling** — `django`, `fastapi`, `laravel`, `nextjs`, `react`, `rails`, `symfony`, `npm`, `docker`, `kubernetes`
+- **AI and automation** — `ai`, `agents`, `llm`, `mcp`, `rag`, `machine-learning`, `bot-management`
+- **Protocols and identity** — `oauth`, `oidc`, `saml`, `jwt`, `passkeys`, `mfa`, `tls`, `ssh`, `ldap`
+- **Application boundaries** — `cors`, `csrf`, `csp`, `xss`, `ssrf`, `xml`, `graphql`, `grpc`, `websockets`, `sql`, `nosql`, `browser-extensions`, `multi-tenancy`
+- **Architecture and review** — `threat-modeling`, `security-testing`, `code-review`, `microservices`, `cloud`, `serverless`, `zero-trust`, `incident-response`, `vulnerability-management`
+- **Domains** — `payments`, `advertising`, `automotive`, `embedded`, `email`
 
 If a distinct review area is missing, add a lowercase kebab-case tag here
 before using it. Reuse existing tags for synonyms.
