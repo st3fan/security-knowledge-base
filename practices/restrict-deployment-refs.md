@@ -1,0 +1,22 @@
+---
+type: SecurityPractice
+title: "Restrict deployment branches and tags"
+description: "Allow only approved release references to target sensitive environments."
+tags: [github-actions, authorization, configuration, supply-chain]
+sources:
+  - resource: "https://learn.github.com/well-architected/application-security/recommendations/actions-security/#protect-deployments-with-environments"
+    title: "GitHub Learn — Securing GitHub Actions Workflows"
+---
+
+# Restrict deployment branches and tags
+
+## When it applies
+
+A deployment job can name the production environment from an unintended branch or
+tag.
+
+## What to check
+
+Compare the environment’s branch and tag rules with the release process. Limit
+deployment to protected branches or explicit patterns such as `main` and
+`releases/*`. Check that a feature branch cannot qualify.

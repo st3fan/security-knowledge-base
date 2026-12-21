@@ -68,7 +68,7 @@ only tags that help a reviewer find the practice.
 - **Data protection** — `cryptography`, `secrets`, `privacy`, `data-storage`
 - **Interfaces** — `api`, `web`, `mobile`, `networking`, `transport-security`
 - **Runtime behavior** — `memory-safety`, `concurrency`, `error-handling`, `logging`, `resource-limits`, `business-logic`
-- **Build and deployment** — `dependencies`, `supply-chain`, `configuration`, `infrastructure`
+- **Build and deployment** — `dependencies`, `supply-chain`, `configuration`, `infrastructure`, `github-actions`
 
 If a distinct review area is missing, add a lowercase kebab-case tag here
 before using it. Reuse existing tags for synonyms.
