@@ -8,6 +8,10 @@ sources:
     title: "GitHub Docs — Secure use reference"
   - resource: "https://learn.github.com/well-architected/application-security/recommendations/actions-security/#use-workflow-lockfiles"
     title: "GitHub Learn — Securing GitHub Actions Workflows"
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md"
+    title: "OWASP — GitHub Actions Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
 ---
 
 # Review the code of third-party actions and workflows
