@@ -1,0 +1,22 @@
+---
+type: SecurityPractice
+title: "Bound requests before expensive processing"
+description: "Inspect limits at ingress and parser boundaries."
+tags: [resource-limits, input-validation]
+sources:
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Denial_of_Service_Cheat_Sheet.md"
+    title: "OWASP — Denial of Service Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+---
+
+# Bound requests before expensive processing
+
+## When it applies
+
+Large inputs may consume memory before normal validation.
+
+## What to check
+
+Inspect limits at ingress and parser boundaries. Test rejection before allocation
+grows with submitted size.
