@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Check object access against the caller"
 description: "Scope lookups to authorized records."
-tags: [authorization, api]
+tags: [authorization, api, rails, ruby]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Authorization_Cheat_Sheet.md"
     x-redirects:
@@ -20,6 +20,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md"
     title: "OWASP — Multi-Tenant Application Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md"
+    title: "OWASP — Ruby on Rails Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---

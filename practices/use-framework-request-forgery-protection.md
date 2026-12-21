@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Use framework request forgery protection"
 description: "Check framework protection covers all cookie-authenticated state changes and review every exemption."
-tags: [web, csrf, laravel]
+tags: [web, csrf, laravel, rails, ruby]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md"
     title: "OWASP — Cross-Site Request Forgery Prevention Cheat Sheet"
@@ -18,6 +18,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Laravel_Cheat_Sheet.md"
     title: "OWASP — Laravel Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md"
+    title: "OWASP — Ruby on Rails Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---

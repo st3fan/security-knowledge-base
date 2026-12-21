@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Match complete allowed origins"
 description: "Compare scheme, hostname and port against explicit HTTPS origins."
-tags: [cors, web]
+tags: [cors, web, rails, ruby]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/CORS_Security_Cheat_Sheet.md"
     title: "OWASP — CORS Security Cheat Sheet"
@@ -18,6 +18,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/REST_Security_Cheat_Sheet.md"
     title: "OWASP — REST Security Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md"
+    title: "OWASP — Ruby on Rails Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---

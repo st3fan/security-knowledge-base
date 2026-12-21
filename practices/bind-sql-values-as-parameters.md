@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Bind SQL values as parameters"
 description: "Trace every data value to a prepared statement parameter."
-tags: [dotnet, web, sql, injection, laravel, php, java, ruby]
+tags: [dotnet, web, sql, injection, laravel, php, java, ruby, rails]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/DotNet_Security_Cheat_Sheet.md"
     title: "OWASP — DotNet Security Cheat Sheet"
@@ -18,6 +18,10 @@ sources:
     x-changes: "Adapted into a security review check."
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Query_Parameterization_Cheat_Sheet.md"
     title: "OWASP — Query Parameterization Cheat Sheet"
+    x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
+    x-changes: "Adapted into a security review check."
+  - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md"
+    title: "OWASP — Ruby on Rails Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
 ---
