@@ -106,7 +106,7 @@ Feel free to introduce new tags when they help reviewers find an article.
 Add them to the list below in lowercase kebab-case. Reuse the exact spelling
 of existing tags and avoid synonyms.
 
-- **Technologies** — `java`, `github-actions`
+- **Technologies** — `java`, `github-actions`, `nginx`
 - **Identity and access** — `authentication`, `authorization`, `sessions`
 - **Inputs and outputs** — `input-validation`, `output-encoding`, `injection`, `deserialization`, `file-handling`
 - **Data protection** — `cryptography`, `secrets`, `privacy`, `data-storage`

@@ -2,7 +2,7 @@
 type: SecurityPractice
 title: "Encode untrusted HTML text"
 description: "Check text insertion uses HTML escaping by default and verify special characters render literally."
-tags: [web, xss, output-encoding, laravel, rails, ruby, symfony]
+tags: [web, xss, output-encoding, laravel, rails, ruby, symfony, nginx, php]
 sources:
   - resource: "https://github.com/OWASP/CheatSheetSeries/blob/e87325e273ef8f1b602b3ad3faddb14d33b8c392/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"
     title: "OWASP — Cross Site Scripting Prevention Cheat Sheet"
@@ -44,6 +44,8 @@ sources:
     title: "OWASP — Web Frontend Security Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
+  - resource: "https://blog.detectify.com/industry-insights/common-nginx-misconfigurations-that-leave-your-web-server-ope-to-attack/"
+    title: "Detectify — Common Nginx misconfigurations that leave your web server open to attack"
 ---
 
 # Encode untrusted HTML text
@@ -56,3 +58,7 @@ Template values can become executable markup.
 
 Check text insertion uses HTML escaping by default and verify special characters
 render literally.
+
+In PHP behind NGINX, treat `SCRIPT_NAME` as untrusted when displaying a base
+path. Matching its basename to that of `SCRIPT_FILENAME` leaves the directory
+portion unchecked. Test that angle brackets in that portion render as text.
