@@ -8,6 +8,7 @@
 * [Keep replayable operations out of early data](keep-replayable-operations-out-of-early-data.md) - Disable early data for state-changing operations and verify repeated early requests cannot cause duplicate effects.
 * [Plan backup pins before key rotation](plan-backup-pins-before-key-rotation.md) - Where pinning is justified, review public key pins and preposition a backup.
 * [Require an operational case for pinning](require-an-operational-case-for-pinning.md) - Use pinning only for controlled native clients and servers with a secure update path and known future keys.
+* [Restrict access to TLS private key files](restrict-private-key-file-access.md) - Verify that only authorized principals can read or replace private keys used by the TLS listener.
 * [Restrict certificate issuance with DNS policy](restrict-certificate-issuance-with-dns-policy.md) - Where appropriate inspect CAA records and verify intended issuers and wildcard policy before renewal.
 * [Restrict negotiated cipher suites](restrict-negotiated-cipher-suites.md) - Use a maintained secure configuration favoring authenticated encryption.
 * [Review preload commitments before submission](review-preload-commitments-before-submission.md) - Verify long-term HTTPS support across the domain and document removal implications before opting into preload.

@@ -30,6 +30,7 @@
 * [Restrict cross-origin resource embedding](restrict-cross-origin-resource-embedding.md) - Set an appropriate Cross-Origin-Resource-Policy on sensitive resources and verify unintended embedding is blocked.
 * [Restrict framing with ancestor policy](restrict-framing-with-ancestor-policy.md) - Send an enforced CSP `frame-ancestors` directive on HTML responses.
 * [Restrict referrer disclosure](restrict-referrer-disclosure.md) - Inspect Referrer-Policy and test that cross-origin navigation omits sensitive path and query details.
+* [Restrict unused browser features with Permissions Policy](restrict-unused-browser-features.md) - Verify that the response policy disables browser capabilities the application does not need.
 * [Sandbox untrusted embedded content](sandbox-untrusted-embedded-content.md) - Inspect iframe sandbox tokens and grant only capabilities needed by the embedded content.
 * [Sanitize intentionally accepted HTML](sanitize-intentionally-accepted-html.md) - Use a maintained HTML sanitizer with a restrictive policy.
 * [Separate sensitive browsing contexts](separate-sensitive-browsing-contexts.md) - Check Cross-Origin-Opener-Policy isolates sensitive pages while intended authentication flows still work.

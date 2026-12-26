@@ -10,7 +10,7 @@ description: Security practices to consult when reviewing code and configuration
 
 * [github-actions](github-actions/) - 99 practices
 * [java](java/) - 7 practices
-* [nginx](nginx/) - 5 practices
+* [nginx](nginx/) - 22 practices
 
 ## Identity and access
 
@@ -37,7 +37,7 @@ description: Security practices to consult when reviewing code and configuration
 * [api](api/) - 11 practices
 * [mobile](mobile/) - 6 practices
 * [networking](networking/) - 7 practices
-* [web](web/) - 43 practices
+* [web](web/) - 44 practices
 
 ## Runtime behavior
 
@@ -90,7 +90,7 @@ description: Security practices to consult when reviewing code and configuration
 * [passkeys](passkeys/) - 6 practices
 * [saml](saml/) - 6 practices
 * [ssh](ssh/) - 5 practices
-* [tls](tls/) - 12 practices
+* [tls](tls/) - 13 practices
 
 ## Application boundaries
 

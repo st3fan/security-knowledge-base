@@ -8,6 +8,9 @@ sources:
     title: "OWASP — HTTP Strict Transport Security Cheat Sheet"
     x-license: "https://creativecommons.org/licenses/by-sa/4.0/"
     x-changes: "Adapted into a security review check."
+  - id: nginx-hardening
+    resource: "https://gixy.getpagespeed.com/nginx-hardening-guide/#3-enable-http-strict-transport-security-hsts"
+    title: "Gixy — Complete NGINX Hardening Guide"
 ---
 
 # Check subdomain readiness before extending HSTS
@@ -19,4 +22,6 @@ Insecure subdomains can become unreachable under inherited HTTPS policy.
 ## What to check
 
 Inventory delegated and legacy hosts and confirm each supports valid HTTPS before
-enabling subdomain coverage.
+enabling subdomain coverage.[^nginx-hardening]
+
+[^nginx-hardening]: Strict transport security.
