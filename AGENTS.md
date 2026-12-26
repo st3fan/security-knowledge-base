@@ -4,6 +4,22 @@ Build an [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/
 knowledge base in `practices/`. Security code review agents use it to find
 relevant guidance by tag and check it against the code under review.
 
+## Find practices for a review
+
+Use [INDEX.md](INDEX.md) to map a technology such as `nginx` or a security
+keyword such as `injection` to relevant articles. The topic table links to
+the exact tag headings. Each section lists article titles and relative paths.
+
+To read one section without loading the whole index, replace `nginx` in this
+command with the desired tag.
+
+```sh
+awk -v tag=nginx '/^## / {show = ($0 == "## " tag)} show && /^- /' INDEX.md
+```
+
+When combining tags, deduplicate articles by path. Read each article's
+`When it applies` section before using its checks.
+
 ## Require a source before indexing
 
 **Every practice must list at least one source in its YAML frontmatter.**
@@ -127,5 +143,9 @@ of existing tags and avoid synonyms.
   parses as YAML with nonempty `tags` and `sources` lists.
 - Check that the tag list includes any new tags and that every contributing
   source is cited without duplicate entries.
+- Keep [INDEX.md](INDEX.md) in sync with the articles and standard tags.
+  Group the tag links by topic, sort tag headings alphabetically and list
+  each article once under every tag in its frontmatter. Sort links by title
+  and update them when a title or path changes.
 - Check that source identities appear only in citations and that no real
   operational data appears anywhere in the file.
