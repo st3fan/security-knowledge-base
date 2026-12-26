@@ -4,6 +4,9 @@ Build an [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/
 knowledge base in `practices/`. Security code review agents use it to find
 relevant guidance by tag and check it against the code under review.
 
+The OKF v0.3 bundle starts at [practices/index.md](practices/index.md).
+Point OKF tools at `practices/`.
+
 ## Find practices for a review
 
 Use [INDEX.md](INDEX.md) to map a technology such as `nginx` or a security
@@ -19,6 +22,23 @@ awk -v tag=nginx '/^## / {show = ($0 == "## " tag)} show && /^- /' INDEX.md
 
 When combining tags, deduplicate articles by path. Read each article's
 `When it applies` section before using its checks.
+
+## Group practices by primary tag
+
+Store each practice in one file at `practices/<primary-tag>/<short-kebab-case-name>.md`.
+Use the first entry in the YAML `tags` list as the folder name. Choose the
+standard tag that best describes what a reviewer checks. Use a technology
+as the primary tag when the check depends on that technology.
+
+- An NGINX-specific routing check with `tags: [nginx, configuration, web]`
+  belongs in `practices/nginx/`.
+- A response-header validation check with `tags: [input-validation, web, nginx]`
+  belongs in `practices/input-validation/`. The tag index makes it discoverable
+  under all three tags.
+
+Keep the path when adding or removing secondary tags. If the primary tag
+changes, move the file to the new primary-tag folder, update links to it, and
+regenerate the indexes.
 
 ## Require a source before indexing
 
@@ -44,7 +64,7 @@ When refusing, explain what is missing and how to proceed. For example,
 
 1. Read the supplied material and identify each independently actionable
    security practice or review technique. Preserve its scope and exceptions.
-2. Write one Markdown file per practice at `practices/<short-kebab-case-name>.md`.
+2. Write one Markdown file per practice in its primary-tag folder.
    If a reviewer could check two recommendations independently, split them.
    If the same practice already exists, update it and retain its sources.
 3. Record every source that contributes to the practice in that file's
@@ -92,7 +112,7 @@ actual contributing sources. The example shows a URL and a PDF citation.
 type: SecurityPractice
 title: "Check access to each requested object"
 description: "Verify that the caller may access the object selected by a request."
-tags: [api, authorization]
+tags: [authorization, api]
 sources:
   - resource: "https://example.org/guide/object-access"
   - resource: "Example Access Control Handbook — Example Authors"
@@ -147,5 +167,15 @@ of existing tags and avoid synonyms.
   Group the tag links by topic, sort tag headings alphabetically and list
   each article once under every tag in its frontmatter. Sort links by title
   and update them when a title or path changes.
+- Regenerate both indexes when a practice is added, removed, or changes title,
+  description, tags, or path. Remove a folder's `index.md` if its last practice
+  is removed. Add a dated entry to [the bundle log](practices/log.md) for bundle
+  changes, then run the validator from the repository root.
+
+  ```sh
+  uv run --no-project --with pyyaml python scripts/update-okf-index.py
+  uv run --no-project --with pyyaml python .agents/skills/okf-generate/scripts/validate.py practices --strict
+  ```
+
 - Check that source identities appear only in citations and that no real
   operational data appears anywhere in the file.
